@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Nuestro Universo · Andrea ❤️</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0a0715;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            color: #f0eaff;
+        }
+
+        #app {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at center, #100c1e 0%, #06040b 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 0.5rem;
+        }
+
+        /* ===== PANEL PRINCIPAL ===== */
+        .glass-panel {
+            width: 100%;
+            max-width: 750px;
+            height: 96vh;
+            max-height: 950px;
+            background: rgba(14, 10, 28, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 3.5rem;
+            padding: 1.8rem 1.8rem 1.8rem;
+            border: 1px solid rgba(200, 180, 255, 0.08);
+            box-shadow: 0 40px 120px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(160, 130, 255, 0.05) inset;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -30%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(180, 130, 255, 0.04), transparent 60%);
+            pointer-events: none;
+        }
+
+        /* ===== ESTRELLAS ===== */
+        .stars-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: 3.5rem;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.1;
+                transform: scale(0.7);
+            }
+            100% {
+                opacity: 0.9;
+                transform: scale(1.4);
+            }
+        }
+
+        /* ===== CORAZONES FLOTANTES ===== */
+        .floating-heart {
+            position: absolute;
+            font-size: 1.4rem;
+            opacity: 0.1;
+            animation: floatHeart 12s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0px) rotate(0deg) scale(0.8);
+                opacity: 0.03;
+            }
+            50% {
+                opacity: 0.35;
+                transform: translateY(-80px) rotate(15deg) scale(1.1);
+            }
+            100% {
+                transform: translateY(-200px) rotate(30deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        /* ===== CONTENIDO ===== */
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        /* ===== PASOS ===== */
+        .step {
+            display: none;
+            flex-direction: column;
+            gap: 0.7rem;
+            animation: fadeSlide 0.7s ease;
+            height: 100%;
+            justify-content: center;
+            padding: 0.1rem 0;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #5a4380 transparent;
+        }
+
+        .step::-webkit-scrollbar {
+            width: 3px;
+        }
+        .step::-webkit-scrollbar-thumb {
+            background: #5a4380;
+            border-radius: 10px;
+        }
+
+        .step.active {
+            display: flex;
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== BOTONES ===== */
+        .btn {
+            background: linear-gradient(135deg, rgba(200, 180, 255, 0.12), rgba(140, 100, 220, 0.18));
+            border: 1px solid rgba(200, 180, 255, 0.2);
+            color: #f0eaff;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px rgba(100, 70, 200, 0.12);
+            width: fit-content;
+            align-self: center;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05), transparent 60%);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .btn:hover::after {
+            opacity: 1;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, rgba(180, 140, 255, 0.25), rgba(120, 80, 200, 0.3));
+            border-color: #b28aff;
+            box-shadow: 0 0 50px #7a5adf50;
+            transform: scale(1.04);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== TIPOGRAFÍA ===== */
+        .title {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #e6daff, #b28aff, #d4b8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .sub {
+            color: #cdbcf5;
+            font-size: 0.9rem;
+            border-left: 4px solid #a07dff;
+            padding-left: 0.8rem;
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: 0 12px 12px 0;
+            line-height: 1.5;
+            flex-shrink: 0;
+        }
+
+        /* ===== PUERTA ===== */
+        .door-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem;
+            flex-shrink: 0;
+        }
+
+        .door {
+            font-size: 5rem;
+            filter: drop-shadow(0 0 50px #b28aff);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 40px;
+            padding: 0.1rem 1.5rem;
+            border: 1px solid #6f549b;
+            user-select: none;
+            animation: doorGlow 3s infinite alternate;
+        }
+
+        @keyframes doorGlow {
+            0% {
+                filter: drop-shadow(0 0 30px #7a5adf50);
+            }
+            100% {
+                filter: drop-shadow(0 0 80px #b28aff90);
+            }
+        }
+
+        .door:hover {
+            transform: scale(1.08) rotate(-2deg);
+            filter: drop-shadow(0 0 90px #c6adff);
+        }
+
+        /* ===== BADGES ===== */
+        .badge {
+            background: rgba(51, 43, 75, 0.5);
+            border-radius: 40px;
+            padding: 0.15rem 0.9rem;
+            font-size: 0.6rem;
+            color: #d2bfff;
+            border: 1px solid #5b4780;
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ===== PERGAMINO ===== */
+        .pergamino {
+            background: linear-gradient(145deg, #1d162f, #16102a);
+            border-radius: 22px;
+            padding: 0.8rem;
+            border: 1px solid #b28aff;
+            box-shadow: 0 0 30px #7a5adf20;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            flex-shrink: 0;
+        }
+
+        /* ===== RAZONES ===== */
+        .reason-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.35rem;
+            margin: 0.2rem 0;
+        }
+
+        .reason-card {
+            background: rgba(60, 40, 100, 0.2);
+            border-radius: 12px;
+            padding: 0.35rem 0;
+            text-align: center;
+            font-size: 0.75rem;
+            border: 1px solid #4f3a78;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(2px);
+            font-weight: 400;
+            user-select: none;
+        }
+
+        .reason-card:hover {
+            background: #6b4e9e60;
+            border-color: #b28aff;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #a07dff40;
+        }
+
+        .reason-card.revealed {
+            background: #2d234a;
+            border-color: #bda4ff;
+            color: #e4d6ff;
+            box-shadow: 0 0 15px #a07dff25;
+        }
+
+        .reason-text {
+            background: #141021;
+            border-radius: 18px;
+            padding: 0.6rem 0.9rem;
+            border-left: 6px solid #b28aff;
+            font-style: italic;
+            color: #ded2ff;
+            min-height: 3rem;
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            flex-shrink: 0;
+        }
+
+        /* ===== KUROMI ===== */
+        .kuromi-poem {
+            background: linear-gradient(145deg, #131025, #1a1430);
+            border-radius: 22px;
+            padding: 0.7rem;
+            border: 1px solid #6a4e8f;
+            line-height: 1.7;
+            text-align: center;
+            color: #dbcaff;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .kuromi-poem hr {
+            margin: 0.25rem 0;
+        }
+
+        .kuromi-sobres {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        /* ===== CARTA DORADA ===== */
+        .carta-dorada {
+            background: linear-gradient(145deg, #2f234a, #1b142f);
+            border: 2px solid #d4b87a;
+            border-radius: 30px;
+            padding: 1rem 0.8rem;
+            box-shadow: 0 0 50px #d4b87a25;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .carta-dorada::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 184, 122, 0.04), transparent 60%);
+            animation: goldShine 8s infinite linear;
+        }
+
+        @keyframes goldShine {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .verse {
+            font-size: 1rem;
+            font-weight: 300;
+            background: linear-gradient(135deg, #f7edc0, #dbbd7a, #f0d890);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 0.2rem 0;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .verse-text {
+            color: #f0e6c0;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            padding: 0.2rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== FINAL ===== */
+        .final-message {
+            background: #1c162b;
+            border-radius: 30px;
+            padding: 1rem;
+            border: 1px solid #7a5aad;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .signature {
+            background: #1d162f;
+            border-radius: 30px;
+            padding: 0.5rem 0.7rem;
+            border: 1px solid #b28aff;
+            font-style: italic;
+            color: #d8c8ff;
+            font-size: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .door-icon {
+            font-size: 2.8rem;
+            filter: drop-shadow(0 0 30px #b28aff);
+        }
+
+        .small-note {
+            color: #9384b8;
+            font-size: 0.65rem;
+            text-align: center;
+            margin-top: 0.1rem;
+            opacity: 0.7;
+            flex-shrink: 0;
+        }
+
+        hr {
+            border: 0.5px solid #3f2f5e;
+            margin: 0.3rem 0;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            .glass-panel {
+                padding: 1rem 0.8rem;
+                border-radius: 2rem;
+                height: 98vh;
+                max-height: none;
+            }
+            .title {
+                font-size: 1.5rem;
+            }
+            .door {
+                font-size: 3.8rem;
+                padding: 0.1rem 1rem;
+            }
+            .reason-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.25rem;
+            }
+            .reason-card {
+                font-size: 0.6rem;
+                padding: 0.25rem 0;
+            }
+            .verse {
+                font-size: 0.9rem;
+            }
+            .verse-text {
+                font-size: 0.75rem;
+            }
+            .sub {
+                font-size: 0.8rem;
+                padding-left: 0.6rem;
+            }
+            .pergamino {
+                padding: 0.6rem;
+            }
+            .carta-dorada {
+                padding: 0.7rem;
+            }
+            .btn {
+                padding: 0.4rem 1.4rem;
+                font-size: 0.8rem;
+            }
+            .kuromi-poem {
+                font-size: 0.75rem;
+                padding: 0.5rem;
+            }
+            .reason-text {
+                font-size: 0.75rem;
+                min-height: 2.5rem;
+                padding: 0.4rem 0.7rem;
+            }
+            .final-message {
+                padding: 0.7rem;
+            }
+            .final-message .door-icon {
+                font-size: 2.2rem;
+            }
+            .final-message div[style*="font-size:1.6rem"] {
+                font-size: 1.2rem !important;
+            }
+            .final-message div[style*="font-size:1.8rem"] {
+                font-size: 1.3rem !important;
+            }
+            .signature {
+                font-size: 0.7rem;
+                padding: 0.4rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .reason-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.2rem;
+            }
+            .reason-card {
+                font-size: 0.5rem;
+                padding: 0.2rem 0;
+            }
+            .title {
+                font-size: 1.2rem;
+            }
+            .door {
+                font-size: 3rem;
+            }
+            .badge {
+                font-size: 0.5rem;
+                padding: 0.1rem 0.6rem;
+            }
+            .verse {
+                font-size: 0.8rem;
+            }
+            .verse-text {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="glass-panel">
+            <!-- Fondo de estrellas -->
+            <div class="stars-bg" id="starsContainer"></div>
+            <!-- Corazones flotantes -->
+            <div id="floatingHeartsContainer"></div>
+
+            <div class="content">
+
+                <!-- ===== STEP 0: INTRODUCCIÓN ===== -->
+                <div class="step active" id="step0">
+                    <div class="title">✦ Nuestro Universo</div>
+                    <div class="sub" style="border-left-color: #c7adff; text-align:center; border-left: none; padding-left:0; font-size:0.95rem;">
+                        “Entre millones de personas en este mundo...<br>encontré a alguien que convirtió mi vida en algo especial.”
+                    </div>
+                    <div class="door-container">
+                        <div class="door" id="mainDoor">🚪</div>
+                        <div style="font-size: 0.8rem; color: #b8a7e0;">Toca la puerta para abrirla</div>
+                    </div>
+                    <div class="small-note" style="font-size:0.75rem;">"Bienvenida a nuestro universo, Andrea ❤️"</div>
+                    <button class="btn" id="openDoorBtn">🚪 Abrir puerta</button>
+                </div>
+
+                <!-- ===== STEP 1: JARDÍN DE LAS RAZONES ===== -->
+                <div class="step" id="step1">
+                    <div class="title">🌷 El Jardín de las Razones</div>
+                    <div class="sub">Flores, mariposas, luces cálidas… cada razón es un pétalo de mi amor.</div>
+                    <div class="pergamino">
+                        <div style="font-size: 0.95rem; letter-spacing: 2px;">📜 Pergamino Dorado</div>
+                        <div style="font-size:0.7rem; color:#b8a7e0; margin:0.15rem 0;">Toca cada sobre para descubrir por qué te amo</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin:0.25rem 0;">
+                            <span class="badge">💌 20 razones</span>
+                            <span class="badge" id="razonesCount2">0/20</span>
+                        </div>
+                        <div class="reason-grid" id="reasonGrid"></div>
+                        <div id="reasonDisplay" class="reason-text">🌸 Toca una razón</div>
+                    </div>
+                    <button class="btn" onclick="goStep(2)">💜 Mundo Kuromi</button>
+                </div>
+
+                <!-- ===== STEP 2: MUNDO KUROMI ===== -->
+                <div class="step" id="step2">
+                    <div class="title">🎀 Mundo Kuromi</div>
+                    <div class="sub" style="border-left-color: #ff9bc0;">Un lugar de ternura y estrellas</div>
+
+                    <div class="kuromi-poem">
+                        <span style="font-size:1.8rem;">🖤💗</span>
+                        <div>“Entre estrellas violetas y noches oscuras<br>encontré mi lugar favorito: estar contigo.”</div>
+                        <hr>
+                        <div>“Tu sonrisa es el eclipse que ilumina mi universo.”</div>
+                        <hr>
+                        <div>“En el silencio de la noche, tu nombre es mi canción.”</div>
+                    </div>
+
+                    <div class="kuromi-sobres">
+                        <div class="reason-card" onclick="showKuromiCard(0)">💌</div>
+                        <div class="reason-card" onclick="showKuromiCard(1)">💌</div>
+                        <div class="reason-card" onclick="showKuromiCard(2)">💌</div>
+                    </div>
+                    <div id="kuromiMessage" class="reason-text" style="border-left-color:#ff9bc0;">💜 toca un sobre</div>
+
+                    <button class="btn" onclick="goStep(3)">💜 Mundo BTS</button>
+                </div>
+
+                <!-- ===== STEP 3: MUNDO BTS (SIN LOS ELEMENTOS DE LAS CAPTURAS) ===== -->
+                <div class="step" id="step3">
+                    <div class="title">💜 Mundo BTS</div>
+                    <div class="sub" style="border-left-color: #a07dff;">Un universo de música y estrellas</div>
+
+                    <div style="background:linear-gradient(145deg, #1f1738, #160f2a); border-radius:22px; padding:0.7rem 1rem; border:1px solid #6a4e8f; flex-shrink:0;">
+                        <div style="color:#d4c2ff; font-style:italic; text-align:center; font-size:0.95rem;">
+                            “Como una canción que nunca quiero que termine,<br>así quiero que sea nuestra historia.”
+                        </div>
+                        <div style="color:#b8a0e0; text-align:center; margin-top:0.2rem; font-size:0.85rem;">
+                            💜 “En el universo BTS, cada estrella brilla para vos.”
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(0,0,0,0.2); border-radius:20px; padding:0.5rem; border:1px solid #4a3a6b; flex-shrink:0; text-align:center;">
+                        <div style="color:#b8a7e0; font-size:0.7rem; letter-spacing:1px; margin-bottom:0.2rem;">🎵 Canciones que te dedico</div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center;">
+                            <span style="background:#2a1f42; padding:0.2rem 1rem; border-radius:20px; font-size:0.8rem; border:1px solid #5a4380;">💜 Miss Right</span>
+                            <span style="background:#2a1f42; padding:0.2rem 1rem; border-radius:20px; font-size:0.8rem; border:1px solid #5a4380;">💜 Boy With Luv</span>
+                        </div>
+                        <div style="color:#b8a0e0; font-size:0.75rem; margin-top:0.2rem; font-style:italic;">“Cada canción es un recuerdo de nosotros”</div>
+                    </div>
+
+                    <button class="btn" onclick="goStep(4)">🏆 Tarjeta Dorada</button>
+                </div>
+
+                <!-- ===== STEP 4: TARJETA DORADA ===== -->
+                <div class="step" id="step4">
+                    <div class="title">🏆 Tarjeta Dorada</div>
+                    <div class="carta-dorada">
+                        <div style="font-size:2.2rem; position:relative; z-index:1;">📜✨</div>
+                        <div class="verse">Cantares 8:6–7</div>
+                        <div class="verse-text">
+                            “Ponme como un sello sobre tu corazón, como una marca sobre tu brazo; porque el amor es fuerte como la muerte; los celos, duros como el Seol; sus brasas, brasas de fuego, fuerte llama.<br><br>
+                            Las muchas aguas no podrán apagar el amor, ni lo ahogarán los ríos. Si diese el hombre todos los bienes de su casa por este amor, de cierto lo menospreciarían.”
+                        </div>
+                        <hr style="border-color:#b28aff40;">
+                        <div class="signature" style="font-size:0.75rem;">
+                            “Por un joven perfecto empresario estafador multimillonario<br>
+                            que te ama cada día más y más y siempre estará a tu lado.” ❤️
+                        </div>
+                    </div>
+                    <button class="btn" onclick="goStep(5)">🚪 Puerta final</button>
+                </div>
+
+                <!-- ===== STEP 5: PUERTA FINAL ===== -->
+                <div class="step" id="step5">
+                    <div class="title">🌌 Puerta Final</div>
+                    <div class="final-message">
+                        <div class="door-icon">🚪</div>
+                        <div style="font-size:1.5rem; font-weight:300; letter-spacing:2px;">Gracias por visitar nuestro universo.</div>
+                        <div style="font-size:1.6rem; margin:0.3rem 0; font-weight:200;">Andrea ❤️ Emanuel</div>
+                        <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap; font-size:1.4rem;">
+                            <span>❤️</span><span>✨</span><span>💜</span><span>🌟</span><span>💗</span><span>🌙</span>
+                        </div>
+                        <div style="margin-top:0.3rem; font-size:0.75rem; color:#b8a7e0;">corazones cayendo · estrellas · amor infinito</div>
+                        <div style="margin-top:0.15rem; font-size:0.7rem; color:#8a7aaa;">“Siempre podés volver a nuestro universo.”</div>
+                    </div>
+                    <button class="btn" onclick="resetApp()">⟲ Volver a empezar</button>
+                    <div class="small-note">Cada vez que entras, el universo te espera.</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ===== ESTRELLAS =====
+            const starsContainer = document.getElementById('starsContainer');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = 1.5 + Math.random() * 4.5;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = (Math.random() * 8) + 's';
+                star.style.animationDuration = (2 + Math.random() * 6) + 's';
+                star.style.opacity = 0.15 + Math.random() * 0.75;
+                starsContainer.appendChild(star);
+            }
+
+            // ===== CORAZONES FLOTANTES =====
+            const heartsContainer = document.getElementById('floatingHeartsContainer');
+            const heartSymbols = ['❤️', '💜', '💗', '✨', '🌸', '🌙', '🌟', '🖤'];
+            for (let i = 0; i < 25; i++) {
+                const h = document.createElement('div');
+                h.className = 'floating-heart';
+                h.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                h.style.left = Math.random() * 92 + '%';
+                h.style.top = Math.random() * 85 + 10 + '%';
+                h.style.animationDelay = (Math.random() * 22) + 's';
+                h.style.animationDuration = (8 + Math.random() * 16) + 's';
+                h.style.fontSize = (0.8 + Math.random() * 2) + 'rem';
+                heartsContainer.appendChild(h);
+            }
+
+            // ===== RAZONES (20) =====
+            const razones = [
+                "Porque desde que llegaste a mi vida, hay momentos que simplemente se sienten más bonitos.",
+                "Porque tienes esa forma especial de hacerme sonreír incluso sin intentarlo.",
+                "Tu risa es la melodía que siempre quiero escuchar.",
+                "Elegiste quedarte, y eso lo es todo para mí.",
+                "Tu mirada tiene la profundidad de una galaxia.",
+                "Cada conversación contigo es un viaje interestelar.",
+                "Sos mi lugar seguro en medio del caos.",
+                "Tu ternura me recuerda que lo mágico es real.",
+                "No hay mapa que marque el tesoro que sos vos.",
+                "Tu voz es el eco que quiero escuchar siempre.",
+                "Porque en tus abrazos el tiempo se detiene.",
+                "Tu sonrisa me da la energía de mil soles.",
+                "Sos mi estrella polar, siempre firme.",
+                "Tu paciencia y amor me enseñan cada día.",
+                "Nuestro universo es pequeño, pero cabe todo el amor.",
+                "Elegirte fue la decisión más fácil y hermosa.",
+                "Tu forma de ver el mundo me hace mejor persona.",
+                "Cada detalle tuyo es un poema sin escribir.",
+                "Sos mi persona, mi lugar, mi hogar.",
+                "Porque incluso en silencio, tu amor se siente."
+            ];
+
+            const reasonGrid = document.getElementById('reasonGrid');
+            const reasonDisplay = document.getElementById('reasonDisplay');
+            const razonesCount2 = document.getElementById('razonesCount2');
+            let razonesReveladas = new Array(20).fill(false);
+
+            function renderReasons() {
+                reasonGrid.innerHTML = '';
+                let count = 0;
+                razonesReveladas.forEach((revealed, idx) => {
+                    if (revealed) count++;
+                    const div = document.createElement('div');
+                    div.className = 'reason-card' + (revealed ? ' revealed' : '');
+                    div.textContent = revealed ? '💌' : (idx + 1);
+                    div.addEventListener('click', () => {
+                        if (!razonesReveladas[idx]) {
+                            razonesReveladas[idx] = true;
+                            reasonDisplay.textContent = '🌸 ' + razones[idx];
+                            renderReasons();
+                        } else {
+                            reasonDisplay.textContent = '🌸 ' + razones[idx];
+                        }
+                    });
+                    reasonGrid.appendChild(div);
+                });
+                razonesCount2.textContent = count + '/20';
+            }
+            renderReasons();
+
+            // ===== KUROMI MENSAJES =====
+            const kuromiMessages = [
+                "💜 Aunque el mundo tenga millones de colores, siempre voy a elegir el que tiene tu sonrisa.",
+                "🖤 En tu mirada encontré el refugio perfecto, como una noche estrellada.",
+                "💗 Eres mi dulce oscuridad, mi Kuromi favorita. Tu ternura me conquista."
+            ];
+            window.showKuromiCard = function(index) {
+                document.getElementById('kuromiMessage').textContent = kuromiMessages[index % kuromiMessages.length];
+            };
+
+            // ===== NAVEGACIÓN =====
+            window.goStep = function(stepId) {
+                document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+                document.getElementById('step' + stepId).classList.add('active');
+                const step = document.getElementById('step' + stepId);
+                if (step) step.scrollTop = 0;
+            };
+
+            window.resetApp = function() {
+                razonesReveladas.fill(false);
+                renderReasons();
+                reasonDisplay.textContent = '🌸 Toca una razón';
+                document.getElementById('kuromiMessage').textContent = '💜 toca un sobre';
+                goStep(0);
+            };
+
+            document.getElementById('openDoorBtn').addEventListener('click', () => goStep(1));
+            document.getElementById('mainDoor').addEventListener('click', () => goStep(1));
+
+            // ===== INICIO =====
+            goStep(0);
+        })();
+    </script>
+</body>
+</html>
